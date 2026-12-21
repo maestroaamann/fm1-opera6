@@ -23,43 +23,43 @@ jobs:
         run: python3 -m pip install Pillow
 
       - name: Clone fm1-base + felucca-bsp
-        run: git clone --depth 1 --recurse-submodules https://github.com/charlesvestal/fm1-base.git _fm1-base
+        run: git clone --depth 1 --recurse-submodules https://github.com/charlesvestal/fm1-base.git /tmp/fm1-base
 
       - name: Fetch and verify JieLi pi32v2 toolchain & AC79 SDK packaging files
         run: |
-          mkdir -p _fm1-base/.toolchain/downloads _fm1-base/.toolchain/jieli
+          mkdir -p /tmp/fm1-base/.toolchain/downloads /tmp/fm1-base/.toolchain/jieli
           curl --proto '=https' --tlsv1.2 -fL --retry 3 \
-            -o _fm1-base/.toolchain/downloads/jieli.tar.xz \
+            -o /tmp/fm1-base/.toolchain/downloads/jieli.tar.xz \
             https://jl-update.oss-cn-shenzhen.aliyuncs.com/jieli-linux-toolchains-20260730.1.tar.xz
-          echo "a1545cddbc451a06bac43eb5cd96d831470c42a97c5c0b1f98879a20fc7647bd  _fm1-base/.toolchain/downloads/jieli.tar.xz" | sha256sum -c -
-          tar -xf _fm1-base/.toolchain/downloads/jieli.tar.xz -C _fm1-base/.toolchain/jieli
-          ln -sfn jieli-linux-toolchains-20260730.1 _fm1-base/.toolchain/jieli/toolchain
+          echo "a1545cddbc451a06bac43eb5cd96d831470c42a97c5c0b1f98879a20fc7647bd  /tmp/fm1-base/.toolchain/downloads/jieli.tar.xz" | sha256sum -c -
+          tar -xf /tmp/fm1-base/.toolchain/downloads/jieli.tar.xz -C /tmp/fm1-base/.toolchain/jieli
+          ln -sfn jieli-linux-toolchains-20260730.1 /tmp/fm1-base/.toolchain/jieli/toolchain
 
           git clone --depth 1 --no-checkout --filter=blob:none --branch AC79NN_SDK_V1.2.1_2023-12-13 \
-            https://github.com/amitv87/fw-AC79_AIoT_SDK.git _fm1-base/.toolchain/ac79-sdk
-          git -C _fm1-base/.toolchain/ac79-sdk sparse-checkout set --no-cone \
+            https://github.com/amitv87/fw-AC79_AIoT_SDK.git /tmp/fm1-base/.toolchain/ac79-sdk
+          git -C /tmp/fm1-base/.toolchain/ac79-sdk sparse-checkout set --no-cone \
             /cpu/wl82/tools/uboot.boot /cpu/wl82/tools/cfg_tool.bin /cpu/wl82/tools/cfg/eq_cfg_hw.bin
-          git -C _fm1-base/.toolchain/ac79-sdk checkout
+          git -C /tmp/fm1-base/.toolchain/ac79-sdk checkout
           printf '%s\n' \
-            "4e3b4c220dc96641cb5a723f41e68ce41d5261ae9434bb33fbd7f2c59976ded4  _fm1-base/.toolchain/ac79-sdk/cpu/wl82/tools/uboot.boot" \
-            "276579954f076886a6a7694f65dc71c034a63a2c204b76749065c0ac7b010d1b  _fm1-base/.toolchain/ac79-sdk/cpu/wl82/tools/cfg_tool.bin" \
-            "41167491bffed4651750719c973d2758adeb9021a5670d02d6a53c85ed80ea7d  _fm1-base/.toolchain/ac79-sdk/cpu/wl82/tools/cfg/eq_cfg_hw.bin" \
+            "4e3b4c220dc96641cb5a723f41e68ce41d5261ae9434bb33fbd7f2c59976ded4  /tmp/fm1-base/.toolchain/ac79-sdk/cpu/wl82/tools/uboot.boot" \
+            "276579954f076886a6a7694f65dc71c034a63a2c204b76749065c0ac7b010d1b  /tmp/fm1-base/.toolchain/ac79-sdk/cpu/wl82/tools/cfg_tool.bin" \
+            "41167491bffed4651750719c973d2758adeb9021a5670d02d6a53c85ed80ea7d  /tmp/fm1-base/.toolchain/ac79-sdk/cpu/wl82/tools/cfg/eq_cfg_hw.bin" \
             | sha256sum -c -
 
       - name: Run host simulator tests
         run: |
-          python3 _fm1-base/tools/build.py "$PWD" --host
+          python3 /tmp/fm1-base/tools/build.py "$PWD" --host
           ./build/host/opera6_host ./tests/verify.txt ./build/host
 
       - name: Build FM-1 .fwsc packages (BLE + USB-only)
         run: |
           if [ "${{ github.ref_type }}" = "tag" ]; then
             V="${GITHUB_REF_NAME#v}"
-            python3 _fm1-base/tools/build.py "$PWD" --release "$V"
-            python3 _fm1-base/tools/build.py "$PWD" --release "$V" --no-ble
+            python3 /tmp/fm1-base/tools/build.py "$PWD" --release "$V"
+            python3 /tmp/fm1-base/tools/build.py "$PWD" --release "$V" --no-ble
           else
-            python3 _fm1-base/tools/build.py "$PWD"
-            python3 _fm1-base/tools/build.py "$PWD" --no-ble
+            python3 /tmp/fm1-base/tools/build.py "$PWD"
+            python3 /tmp/fm1-base/tools/build.py "$PWD" --no-ble
           fi
           (cd build && sha256sum *.fwsc > SHA256SUMS && ls -lh *.fwsc)
 
