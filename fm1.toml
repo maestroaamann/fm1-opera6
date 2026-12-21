@@ -1,0 +1,22 @@
+# SIEL Opera 6 emulation firmware for M-VAVE FM-1 (built on fm1-base)
+name = "OPERA6"
+id_prefix = "FM-1_64"
+usb_manufacturer = "SIEL-EMU"
+usb_product = "OPERA-6 FM-1"
+o2 = ["dsp/opera6_dsp.c"]
+include = ["dsp"]
+words = "words.tsv"
+ble = true
+ble_stack = "own"
+ble_pairing = true
+companion = true
+tagline = "1983 SIEL Opera 6 six-voice Italian analog polysynth for FM-1"
+repo = "https://github.com/charlesvestal/fm1-base"
+licence = "MPL-2.0"
+credits = "Built on fm1-base and felucca-bsp (MPL-2.0). Inspired by the 1983 SIEL Opera 6."
+author = "Opera-6 FM-1"
+description = "Emulation of the 1983 SIEL Opera 6 Italian six-voice analog polysynth: dual PolyBLEP oscillators per voice, self-oscillating SSM2044 24dB/oct low-pass filters, SSM2056 envelope with velocity dynamics, triple LFOs (pitch, VCF, dedicated PWM), vintage stereo chorus/ensemble, and 95 programmable patch slots."
+tags = ["synth"]
+install = "https://thefirmwarehub.com/"
+site = "https://github.com/charlesvestal/fm1-base"
+screenshot = "docs/img/screen-home.png"

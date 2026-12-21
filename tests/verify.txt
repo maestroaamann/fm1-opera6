@@ -1,0 +1,103 @@
+# SIEL Opera 6 FM-1 host simulator verification test
+# Builds audio WAVs + 240x240 UI PNGs + checks polyphony, self-oscillation, MIDI, and flash save
+wait 900
+expect patch 0
+expect page 0
+shot screen-home.png
+
+# 1. Play a lush 6-voice chord on Patch 00 (OPERA BRASS)
+midi 90 30 68
+midi 90 37 64
+midi 90 3C 70
+midi 90 40 6A
+midi 90 43 6E
+midi 90 48 74
+wav chord_brass.wav
+wait 250
+expect voices 6
+shot screen-chord.png
+wait 350
+midi 80 30 00
+midi 80 37 00
+midi 80 3C 00
+midi 80 40 00
+midi 80 43 00
+midi 80 48 00
+wait 250
+wavstop
+expect peak_db_min -26
+
+# 2. Switch to Patch 08 (SSM FLUTE: self-oscillating SSM2044 filter, oscillators OFF!)
+midi C0 08 00
+wait 50
+expect patch 8
+midi 90 45 64
+wav self_osc_flute.wav
+wait 400
+expect voices 1
+midi 80 45 00
+wait 150
+wavstop
+expect peak_db_min -30
+
+# 3. Inspect UI section pages & live parameter edits
+midi C0 00 00
+wait 40
+tap SEL
+wait 40
+expect page 3
+turn K1 3
+turn K2 5
+wait 60
+expect dirty 1
+shot screen-vcf.png
+
+tap ENV
+wait 40
+expect page 4
+shot screen-eg.png
+
+tap EDIT
+wait 40
+expect page 1
+tap EDIT
+wait 40
+expect page 2
+shot screen-oscb.png
+
+# 4. Save edited patch to flash & verify persistence across reboot
+tap SAVE
+wait 40
+tap SAVE
+wait 80
+expect dirty 0
+reboot
+wait 900
+expect patch 0
+expect cutoff 52
+expect reso 32
+
+# 5. Test built-in 80s Italian demo audition (PLAY button)
+tap PLAY
+wait 60
+expect demo 1
+wav demo.wav
+wait 900
+wavstop
+expect peak_db_min -26
+tap PLAY
+wait 40
+expect demo 0
+
+# 6. Test MIDI CC74 (Cutoff) and Sustain Pedal (CC64)
+midi B0 4A 64
+wait 40
+expect cutoff 79
+midi B0 40 7F
+midi 90 3C 64
+wait 60
+midi 80 3C 00
+wait 80
+expect voices 1
+midi B0 40 00
+wait 400
