@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "opera6",
+  "name": "SIEL-EMU",
+  "author": "Maestro Aamann",
+  "license": "MPL-2.0",
+  "tagline": "1983 SIEL Opera 6 six-voice Italian analog polysynth for FM-1",
+  "description": "Emulation of the 1983 SIEL Opera 6 Italian six-voice analog polysynth: dual PolyBLEP oscillators per voice, self-oscillating SSM2044 24dB/oct low-pass filters, SSM2056 envelope with velocity dynamics, triple LFOs (pitch, VCF, dedicated PWM), vintage stereo chorus/ensemble, and 95 programmable patch slots.",
+  "tags": ["synth"],
+  "install": "https://github.com/maestroaamann/fm1-opera6/releases/latest",
+  "site": "https://github.com/charlesvestal/fm1-base",
+  "source": "https://github.com/maestroaamann/fm1-opera6",
+  "screenshot": "docs/img/screen-home.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["bluetooth-midi", "usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "companion"]
+  },
+  "credits": "Built on fm1-base and felucca-bsp (MPL-2.0). Inspired by the 1983 SIEL Opera 6."
+}

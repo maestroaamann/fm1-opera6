@@ -1,0 +1,10 @@
+{
+  "displayname": "OPERA-6",
+  "what": "Emulation of the 1984 SIEL Opera 6 Italian six-voice dual-DCO analog polysynth with SSM2044 24 dB low-pass filter, BBD stereo chorus, dual envelopes, LFO, and 32 factory presets plus 32 user slots.",
+  "author": "Maestro Aamann",
+  "kinds": [
+    "synth"
+  ],
+  "image": "docs/img/screen-home.png",
+  "color": "#FF9A2E"
+}
